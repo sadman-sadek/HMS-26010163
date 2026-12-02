@@ -1,43 +1,30 @@
-public class Room {
-    private int roomId;
-    private String roomNumber;
-    private String roomType;
-    private int capacity;
-    private double pricePerNight;
-    private String status;
+package hotelmanagement;
 
-    public Room(int roomId, String roomNumber, String roomType, int capacity,
-                double pricePerNight, String status) {
-        this.roomId = roomId;
+import java.io.Serializable;
+
+public class Room implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private int roomNumber;
+    private String roomType;
+    private double pricePerNight;
+    private boolean available;
+
+    public Room(int roomNumber, String roomType, double pricePerNight) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
-        this.capacity = capacity;
         this.pricePerNight = pricePerNight;
-        this.status = status;
+        this.available = true;
     }
 
-    public int getRoomId() { return roomId; }
-    public String getRoomNumber() { return roomNumber; }
+    public int getRoomNumber() { return roomNumber; }
     public String getRoomType() { return roomType; }
-    public int getCapacity() { return capacity; }
     public double getPricePerNight() { return pricePerNight; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
-
-    public String toFileString() {
-        return roomId + "|" + roomNumber + "|" + roomType + "|" + capacity
-                + "|" + pricePerNight + "|" + status;
-    }
-
-    public static Room fromFileString(String line) {
-        String[] p = line.split("\\|", -1);
-        return new Room(Integer.parseInt(p[0]), p[1], p[2],
-                Integer.parseInt(p[3]), Double.parseDouble(p[4]), p[5]);
-    }
+    public boolean isAvailable() { return available; }
+    public void setAvailable(boolean available) { this.available = available; }
 
     @Override
     public String toString() {
-        return String.format("%-5d %-10s %-12s %-10d %-14.2f %s",
-                roomId, roomNumber, roomType, capacity, pricePerNight, status);
+        return String.format("Room %-5d | %-12s | Tk %-8.2f | %s",
+                roomNumber, roomType, pricePerNight, available ? "Available" : "Occupied");
     }
 }
